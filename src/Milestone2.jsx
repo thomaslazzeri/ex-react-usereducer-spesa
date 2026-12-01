@@ -49,6 +49,6 @@ const Milestone2 = () => {
       )}
     </div>
   );
-}
+};
 
 export default Milestone2;
