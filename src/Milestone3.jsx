@@ -1,54 +1,77 @@
 import { useState } from "react";
 
 const products = [
-  { name: 'Mela', price: 0.5 },
-  { name: 'Pane', price: 1.2 },
-  { name: 'Latte', price: 1.0 },
-  { name: 'Pasta', price: 0.7 },
+    { name: 'Mela', price: 0.5 },
+    { name: 'Pane', price: 1.2 },
+    { name: 'Latte', price: 1.0 },
+    { name: 'Pasta', price: 0.7 },
 ];
 
-const Milestone2 = () => {
-  const [addedProducts, setAddedProducts] = useState([]);
+const Milestone3 = () => {
+    const [addedProducts, setAddedProducts] = useState([]);
 
-  const addToCart = (product) => {
-    const productThere = addedProducts.some(a => a.name === product.name);
+    const updateProductQuantity = (productName) => {
+        setAddedProducts((prev) =>
+            prev.map((item) =>
+                item.name === productName
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item
+            )
+        );
+    };
 
-    if (productThere) {
-      return;
-    }
+    const addToCart = (product) => {
+        const productThere = addedProducts.some((a) => a.name === product.name);
 
-    setAddedProducts(prev => [...prev, { ...product, quantity: 1 }]);
-  };
+        if (productThere) {
+            updateProductQuantity(product.name);
+            return;
+        }
 
-  return (
-    <div>
-      <h1>Prodotti</h1>
-      <ul>
-        {products.map(p => {
-          return (<li key={p.name}>
-            {p.name} - {p.price.toFixed(2)} €{" "}
-            <button type="button" onClick={() => addToCart(p)}>Aggiungi al carrello</button>
-          </li>
-          );
-        })}
-      </ul>
+        setAddedProducts((prev) => [...prev, { ...product, quantity: 1 }]);
+    };
 
-      {addedProducts.length > 0 && (
+    const removeFromCart = (productName) => {
+        setAddedProducts((prev) =>
+            prev.filter((item) => item.name !== productName)
+        );
+    };
+
+    const totalToPay = addedProducts.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    return (
         <div>
-          <h2>Carrello</h2>
-          <ul>
-            {addedProducts.map(a => {
-              return (
-                <li key={a.name}>
-                  {a.name} - {a.price.toFixed(2)} € - Quantità: {a.quantity}
-                </li>
-              );
-            })}
-          </ul>
+            <h1>Prodotti</h1>
+            <ul>
+                {products.map((p) => {
+                    return (<li key={p.name}>
+                        {p.name} - {p.price.toFixed(2)} €{" "}
+                        <button type="button" onClick={() => addToCart(p)}>Aggiungi al carrello</button>
+                    </li>
+                    );
+                })}
+            </ul>
+
+            {addedProducts.length > 0 && (
+                <div>
+                    <h2>Carrello</h2>
+                    <ul>
+                        {addedProducts.map((a) => {
+                            return (
+                                <li key={a.name}>
+                                    {a.name} - {a.price.toFixed(2)} € - Quantità: {a.quantity}{" "}
+                                    <button type="button" onClick={() => removeFromCart(a.name)}>Rimuovi dal carrello</button>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    <p>Totale da pagare: {totalToPay.toFixed(2)} €</p>
+                </div>
+            )}
         </div>
-      )}
-    </div>
-  );
+    );
 };
 
-export default Milestone2;
+export default Milestone3;
