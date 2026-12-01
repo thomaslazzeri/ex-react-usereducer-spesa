@@ -11,20 +11,20 @@ const Milestone2 = () => {
   const [addedProducts, setAddedProducts] = useState([]);
 
   const addToCart = (product) => {
-    const productThere = addedProducts.some(a => a.name === product.name);
+    const productThere = addedProducts.some((a) => a.name === product.name);
 
     if (productThere) {
       return;
     }
 
-    setAddedProducts(prev => [...prev, { ...product, quantity: 1 }]);
+    setAddedProducts((prev) => [...prev, { ...product, quantity: 1 }]);
   };
 
   return (
     <div>
       <h1>Prodotti</h1>
       <ul>
-        {products.map(p => {
+        {products.map((p) => {
           return (<li key={p.name}>
             {p.name} - {p.price.toFixed(2)} €{" "}
             <button type="button" onClick={() => addToCart(p)}>Aggiungi al carrello</button>
@@ -37,7 +37,7 @@ const Milestone2 = () => {
         <div>
           <h2>Carrello</h2>
           <ul>
-            {addedProducts.map(a => {
+            {addedProducts.map((a) => {
               return (
                 <li key={a.name}>
                   {a.name} - {a.price.toFixed(2)} € - Quantità: {a.quantity}

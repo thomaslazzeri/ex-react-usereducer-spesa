@@ -10,7 +10,7 @@ const Milestone1 = () => {
     <div>
       <h1>Prodotti</h1>
       <ul>
-        {products.map(p => {
+        {products.map((p) => {
           return (<li key={p.name}>
             {p.name} - {p.price} €
           </li>
